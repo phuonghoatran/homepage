@@ -1,0 +1,63 @@
+<!-- ========== 1) NAV: thêm dòng này vào menu, giữa "Work" và "Experience" ========== -->
+<!-- <a href="#samples">Samples</a> -->
+
+
+<!-- ========== 2) SECTION: dán giữa "Featured work" và "Experience" ========== -->
+<section id="samples" class="samples">
+  <h2>Sample curriculum designs</h2>
+  <p class="samples-intro">Self-created samples, not client work. They show how I design learning programs.</p>
+
+  <div class="samples-grid">
+
+    <!-- Card 1: AI-ML curriculum (index.html) -->
+    <details class="sample-card">
+      <summary>
+        <span class="sample-tag">Self-created sample · Full curriculum</span>
+        <strong>AI &amp; Machine Learning Foundations: certification curriculum</strong>
+        <span class="sample-result">5 modules · about 10 hours · 1 hands-on project</span>
+      </summary>
+      <dl>
+        <dt>Learner</dt><dd>Working professionals with no coding background</dd>
+        <dt>Goal</dt><dd>Explain how ML works, prepare simple data, judge a basic model, and decide when AI is the right tool</dd>
+        <dt>Design</dt><dd>Backward design. Learners move from knowing, to doing, to judging, to deciding. One running example (customer churn) across all modules.</dd>
+        <dt>Includes</dt><dd>Module designs, assessment blueprint, sample quiz, project brief, Rise 360 build notes</dd>
+        <dt>Shows I can</dt><dd>Design a full certification curriculum, grounded in learning research, from outcomes to assessment</dd>
+      </dl>
+      <a class="sample-link" href="samples/ai-ml-foundations/">Open the curriculum →</a>
+    </details>
+
+    <!-- Card 2: Module 1 prototype (module-1.html) -->
+    <details class="sample-card">
+      <summary>
+        <span class="sample-tag">Self-created sample · Interactive module</span>
+        <strong>Module 1: AI and Machine Learning Fundamentals</strong>
+        <span class="sample-result">Clickable prototype · about 1.5 hours of content</span>
+      </summary>
+      <dl>
+        <dt>Learner</dt><dd>Same audience: working professionals, no coding</dd>
+        <dt>Design</dt><dd>Opens with a real question ("How does your email know what is spam?"), then pre-check, diagram, rules vs learning, flashcards, myth-busting, scenario and quiz</dd>
+        <dt>Note</dt><dd>A web-page prototype of the learner experience. The production version is designed for Articulate Rise 360.</dd>
+        <dt>Shows I can</dt><dd>Turn learning outcomes into an interactive, learner-friendly lesson</dd>
+      </dl>
+      <a class="sample-link" href="samples/ai-ml-foundations/module-1.html">Try the module →</a>
+    </details>
+
+  </div>
+</section>
+
+
+<!-- ========== 3) CSS: dán vào <style> của trang (hoặc file css) ========== -->
+<style>
+  .samples { padding: 3rem 1rem; max-width: 1000px; margin: 0 auto; }
+  .samples-intro { opacity: .75; margin-bottom: 1.5rem; }
+  .samples-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: start; }
+  .sample-card { border: 1px solid rgba(128,128,128,.35); border-radius: 12px; padding: 1rem; }
+  .sample-card summary { cursor: pointer; display: grid; gap: .35rem; list-style: none; }
+  .sample-card summary::-webkit-details-marker { display: none; }
+  .sample-tag { font-size: .8rem; opacity: .7; }
+  .sample-result { font-size: .9rem; color: var(--accent, #2563eb); }
+  .sample-card dl { margin: 1rem 0 .5rem; display: grid; grid-template-columns: 5.5rem 1fr; gap: .4rem .75rem; font-size: .95rem; }
+  .sample-card dt { font-weight: 600; }
+  .sample-card dd { margin: 0; }
+  .sample-link { font-size: .95rem; color: var(--accent, #2563eb); }
+</style>
