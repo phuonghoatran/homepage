@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI &amp; Machine Learning Foundations: Sample Certification Curriculum</title>
+<meta name="description" content="Instructional design portfolio sample: a five-module certification curriculum on AI and machine learning, with learning outcomes, assessment blueprint, sample quiz, and a hands-on project with rubric.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1F5F8; --surface:#FFFFFF; --ink:#14213D; --muted:#4F5D76; --line:#D3DBE5;
+  --accent:#0C6A5C; --accent-ink:#FFFFFF; --soft:#E3F1EE; --mark:#F2C14E;
+  --good:#17703F; --good-bg:#E4F4EA; --bad:#A8221B; --bad-bg:#FBE9E7;
+  --head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0D1524; --surface:#142036; --ink:#E7ECF4; --muted:#A1AEC6; --line:#2A3957;
+    --accent:#5BCBB6; --accent-ink:#06211C; --soft:#16322F; --mark:#E9B949;
+    --good:#6FD39A; --good-bg:#12301F; --bad:#FF9C93; --bad-bg:#3A1A18;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:.5rem 1rem;z-index:10}
+.skip:focus{left:0}
+
+.layout{display:grid;grid-template-columns:16rem minmax(0,1fr);max-width:78rem;margin:0 auto}
+.rail{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:2rem 1.25rem 2rem 1.5rem;border-right:1px solid var(--line)}
+.rail .brand{font:700 1.05rem/1.25 var(--head);margin:0 0 1.5rem}
+.rail ul{list-style:none;margin:0;padding:0}
+.rail li{margin:0 0 .35rem}
+.rail a{text-decoration:none;color:var(--ink);display:block;padding:.3rem .6rem;border-left:3px solid transparent;border-radius:0 6px 6px 0;font-size:.95rem}
+.rail li>a:hover{background:var(--soft)}
+.rail a.on{border-left-color:var(--accent);background:var(--soft);font-weight:600}
+.subs{display:flex;flex-wrap:wrap;gap:.25rem;padding:.2rem 0 .4rem .6rem}
+.subs a{font-size:.8rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.05rem .55rem;border-left-width:1px}
+.subs a:hover{background:var(--soft);color:var(--ink)}
+
+main{padding:3rem 2.5rem 5rem;min-width:0}
+.hero{max-width:46rem;margin-bottom:3.5rem}
+.hero .kicker{font-size:.95rem;color:var(--muted);margin:0 0 .75rem}
+h1{font:700 clamp(2.2rem,5vw,3.6rem)/1.05 var(--head);letter-spacing:-.02em;margin:0 0 1rem}
+.hero .lede{font-size:1.2rem;color:var(--muted);margin:0 0 1.5rem;max-width:38rem}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;margin:0;padding:0;list-style:none;font-size:.95rem}
+.facts b{font-family:var(--head);font-size:1.15rem}
+
+.path{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:m;position:relative;max-width:60rem}
+.path li{position:relative;padding:2.1rem .6rem 0 0;font-size:.9rem;line-height:1.35}
+.path li::before{counter-increment:m;content:counter(m);position:absolute;top:0;left:0;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:700 .85rem/1.6rem var(--head);text-align:center;z-index:1}
+.path li::after{content:"";position:absolute;top:.8rem;left:1.6rem;right:0;height:2px;background:var(--line)}
+.path li:last-child::after{display:none}
+.path a{color:var(--ink);text-decoration:none;font-weight:600;display:block}
+.path a:hover{text-decoration:underline}
+.path span{display:block;color:var(--muted)}
+.path-cap{margin:1.25rem 0 0;font-size:.95rem;color:var(--muted)}
+.demo{margin:1rem 0 0;font-size:1rem}
+
+.content{max-width:48rem}
+.content h2{font:700 1.9rem/1.15 var(--head);letter-spacing:-.01em;margin:4rem 0 1rem;padding-top:1.5rem;border-top:2px solid var(--ink);scroll-margin-top:1rem}
+.content h3{font:700 1.3rem/1.25 var(--head);margin:2.5rem 0 .75rem;scroll-margin-top:1rem}
+.content p{margin:0 0 1rem}
+.content ul,.content ol{margin:0 0 1.25rem;padding-left:1.4rem}
+.content li{margin:.25rem 0}
+.content blockquote{margin:1rem 0 1.25rem;padding:.9rem 1.1rem;background:var(--soft);border-left:4px solid var(--accent);border-radius:0 8px 8px 0}
+.content blockquote p{margin:0}
+.tw{overflow-x:auto;margin:0 0 1.5rem;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:.6rem .8rem;border-bottom:1px solid var(--line)}
+thead th{background:var(--soft);font-weight:600;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.tw table{min-width:34rem}
+
+.qcard{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:1rem 1.2rem 1.2rem;margin:0 0 1.25rem}
+.qcard legend{padding:0 .4rem;font-size:.9rem;color:var(--muted)}
+.qn{font-weight:600;color:var(--ink)}
+.qlvl{border:1px solid var(--line);border-radius:999px;padding:.05rem .6rem;margin-left:.35rem;font-size:.8rem}
+.qtext{font-weight:600;margin:.25rem 0 .75rem!important}
+.qopt{display:flex;gap:.65rem;align-items:flex-start;padding:.55rem .7rem;border:1px solid var(--line);border-radius:8px;margin:0 0 .45rem;cursor:pointer}
+.qopt:hover{background:var(--soft)}
+.qopt input{margin-top:.35rem;accent-color:var(--accent)}
+.qopt.right{border-color:var(--good);background:var(--good-bg)}
+.qopt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.qbtn{margin-top:.5rem;background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:.6rem 1.1rem;font:600 .95rem var(--body);cursor:pointer}
+.qbtn:disabled{opacity:.45;cursor:default}
+.qfb{margin-top:.85rem;padding:.7rem .9rem;border-radius:8px;font-size:.97rem}
+.qfb.ok{background:var(--good-bg);color:var(--ink);border-left:4px solid var(--good)}
+.qfb.no{background:var(--bad-bg);color:var(--ink);border-left:4px solid var(--bad)}
+.qfb.warn{background:var(--soft)}
+.qstatus{font-weight:600}
+
+footer{max-width:48rem;margin-top:4rem;padding-top:1.25rem;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+
+@media (max-width:60rem){
+  .layout{display:block}
+  .rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:1rem 1.25rem}
+  .rail .brand{margin-bottom:.6rem}
+  .rail ul{display:flex;gap:.25rem .75rem;flex-wrap:wrap;align-items:center}
+  .rail li{margin:0;display:flex;align-items:center;flex-wrap:wrap}
+  .subs{display:none}
+  main{padding:2rem 1.25rem 4rem}
+  .path{grid-template-columns:1fr;gap:1rem}
+  .path li{padding:0 0 0 2.4rem}
+  .path li::after{display:none}
+}
+@media print{.rail{display:none}.layout{display:block}.qbtn{display:none}.tw{overflow:visible}}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<div class="layout">
+  <nav class="rail" aria-label="Sections">
+    <p class="brand">AI &amp; ML Foundations</p>
+    <ul><li><a href="#course-overview">Course overview</a></li><li><a href="#learning-progression">Learning progression</a></li><li><a href="#module-designs">Module designs</a><span class="subs"><a href="#module-1-ai-and-machine-learning-fundamentals" title="Module 1: AI and Machine Learning Fundamentals">Module 1</a><a href="#module-2-data-literacy-and-preparation" title="Module 2: Data Literacy and Preparation">Module 2</a><a href="#module-3-supervised-and-unsupervised-learning" title="Module 3: Supervised and Unsupervised Learning">Module 3</a><a href="#module-4-model-training-and-evaluation" title="Module 4: Model Training and Evaluation">Module 4</a><a href="#module-5-practical-aiml-applications" title="Module 5: Practical AI/ML Applications">Module 5</a></span></li><li><a href="#assessment-blueprint">Assessment blueprint</a></li><li><a href="#sample-quiz">Sample quiz</a></li><li><a href="#hands-on-project-who-might-leave">Hands-on project: "Who might leave?"</a></li><li><a href="#rise-360-build-notes">Rise 360 build notes</a></li></ul>
+  </nav>
+  <main id="top">
+    <header class="hero">
+      <p class="kicker">Instructional design portfolio sample</p>
+      <h1>AI &amp; Machine Learning Foundations</h1>
+      <p class="lede">A sample certification curriculum for working professionals with no coding background, designed for Articulate Rise 360.</p>
+      <ul class="facts">
+        <li><b>5</b> modules</li>
+        <li><b>about 10</b> hours</li>
+        <li><b>80%</b> overall to certify</li>
+        <li><b>1</b> hands-on project</li>
+      </ul>
+      <ol class="path" aria-label="Learning progression">
+        <li><a href="#module-1-ai-and-machine-learning-fundamentals">Fundamentals</a><span>Remember, understand</span></li>
+        <li><a href="#module-2-data-literacy-and-preparation">Data</a><span>Understand, apply</span></li>
+        <li><a href="#module-3-supervised-and-unsupervised-learning">Learning types</a><span>Apply, analyze</span></li>
+        <li><a href="#module-4-model-training-and-evaluation">Evaluation</a><span>Analyze, evaluate</span></li>
+        <li><a href="#module-5-practical-aiml-applications">Applications</a><span>Evaluate, create</span></li>
+      </ol>
+      <p class="path-cap">Learners move from knowing, to doing, to judging, to deciding.</p>
+      <p class="demo"><a href="module-1.html">Try the Module 1 interactive prototype</a> (built as a web page; designed for Articulate Rise 360)</p>
+    </header>
+    <div class="content">
+<h2 id="course-overview">Course overview</h2>
+<p><strong>Audience:</strong> Working professionals with no coding background (business analysts, L&amp;D, HR, operations, marketing, project managers)</p>
+<p><strong>Prerequisites:</strong> Basic spreadsheet skills. No math or coding required.</p>
+<p><strong>Duration:</strong> About 10 hours, self-paced (5 modules of about 1.5 to 2 hours, plus a project)</p>
+<p><strong>Format:</strong> Self-paced e-learning (Articulate Rise 360) and one hands-on project</p>
+<p><strong>Certificate rule:</strong> Overall score of 80% or higher, and at least 70% on each component (see Assessment blueprint)</p>
+<h3 id="course-level-goal">Course-level goal</h3>
+<p>By the end, learners can explain how machine learning works, prepare simple data, train and judge a basic model, and decide when AI is (and is not) the right tool for a work problem.</p>
+<h3 id="design-foundations">Design foundations</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Source</th>
+<th>How it shows up here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backward design: start with the end result, then the assessment, then the lessons</td>
+<td>Wiggins &amp; McTighe, <em>Understanding by Design</em></td>
+<td>Every module starts with outcomes and ends with a "can-do" task</td>
+</tr>
+<tr>
+<td>Revised Bloom's Taxonomy: goals move from simple to complex</td>
+<td>Anderson &amp; Krathwohl (2001)</td>
+<td>Learning progression map</td>
+</tr>
+<tr>
+<td>Multimedia learning principles: short chunks, words plus visuals, no clutter</td>
+<td>Mayer, <em>Multimedia Learning</em></td>
+<td>Lessons of 5 to 8 minutes, one idea per screen</td>
+</tr>
+<tr>
+<td>Retrieval practice and spaced review: remembering is built by recalling, not rereading</td>
+<td>Roediger &amp; Karpicke (2006)</td>
+<td>Knowledge checks, a warm-up recall at the start of each module, final exam</td>
+</tr>
+<tr>
+<td>First Principles of Instruction: problem-centered, activate, demonstrate, apply, integrate</td>
+<td>Merrill (2002)</td>
+<td>Each module opens with a real work problem and ends with an apply task</td>
+</tr>
+<tr>
+<td>Four-level evaluation</td>
+<td>Kirkpatrick</td>
+<td>Follow-up plan in the assessment section</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Content accuracy:</strong> Technical content should be checked against current public learning material from major technology providers before publishing, for example Google's Machine Learning Crash Course, Microsoft Learn (AI Fundamentals), and AWS training.</p>
+<h2 id="learning-progression">Learning progression</h2>
+<p>The course moves from <strong>knowing</strong>, to <strong>doing</strong>, to <strong>judging</strong>, to <strong>deciding</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Big question</th>
+<th>Main Bloom level</th>
+<th>Learner output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. AI &amp; ML Fundamentals</td>
+<td>What is AI, and how is it different from ML?</td>
+<td>Remember, Understand</td>
+<td>One-page "AI vs ML vs Deep Learning" concept map</td>
+</tr>
+<tr>
+<td>2. Data Literacy &amp; Preparation</td>
+<td>What does a model learn from?</td>
+<td>Understand, Apply</td>
+<td>A cleaned sample dataset</td>
+</tr>
+<tr>
+<td>3. Supervised &amp; Unsupervised Learning</td>
+<td>How does a machine learn patterns?</td>
+<td>Apply, Analyze</td>
+<td>Correct learning type chosen for 5 scenarios</td>
+</tr>
+<tr>
+<td>4. Model Training &amp; Evaluation</td>
+<td>How do I know if a model is good?</td>
+<td>Analyze, Evaluate</td>
+<td>Evaluation summary with metric choice explained</td>
+</tr>
+<tr>
+<td>5. Practical AI/ML Applications</td>
+<td>Where does AI help in real work, and where does it not?</td>
+<td>Evaluate, Create</td>
+<td>Capstone project and a use-case decision</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Scaffolding strategy:</strong> Worked example first, then guided practice, then independent work. Each module reuses one running example, a <strong>customer churn</strong> story (which customers will leave?), so learners build on what they know instead of starting over.</p>
+<h2 id="module-designs">Module designs</h2>
+<h3 id="module-1-ai-and-machine-learning-fundamentals">Module 1: AI and Machine Learning Fundamentals</h3>
+<p><strong>Duration:</strong> about 1.5 hrs</p>
+<blockquote>
+<p><strong>Kid-simple analogy:</strong> AI is a big toolbox. Machine learning is one tool inside it: a tool that learns from examples instead of following a rule list.</p>
+</blockquote>
+<p><strong>Learning outcomes.</strong> By the end, learners can:</p>
+<ol>
+<li>Define AI, machine learning, and deep learning, and explain how they relate.</li>
+<li>Describe the difference between rule-based programs and machine learning.</li>
+<li>Identify 5 everyday examples of ML and name what each one learns from.</li>
+<li>Explain, in plain words, what "training" means.</li>
+</ol>
+<p><strong>Rise lesson outline</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Lesson</th>
+<th>Rise block type</th>
+<th>Content notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1 Welcome and pre-check</td>
+<td>Text + Knowledge Check (ungraded)</td>
+<td>Hook question: "How does your email know what is spam?" 3-question pre-check to surface prior knowledge</td>
+</tr>
+<tr>
+<td>1.2 AI, ML, deep learning</td>
+<td>Image/diagram + Accordion</td>
+<td>Nested circles diagram. Accordion with one plain definition per term</td>
+</tr>
+<tr>
+<td>1.3 Rules vs. learning</td>
+<td>Tabs</td>
+<td>Tab 1: rules ("if subject has 'free money', mark spam"). Tab 2: learning (show 1,000 spam and non-spam emails)</td>
+</tr>
+<tr>
+<td>1.4 ML in daily life</td>
+<td>Flashcards</td>
+<td>6 cards: recommendations, spam filter, maps, voice assistants, photo tagging, fraud alerts. Front: product. Back: what it learned from</td>
+</tr>
+<tr>
+<td>1.5 Limits and myths</td>
+<td>Process + Scenario</td>
+<td>"AI is not magic" myth-busting. Short branching scenario</td>
+</tr>
+<tr>
+<td>1.6 Module check</td>
+<td>Quiz (5 questions)</td>
+<td>Auto-graded, 80% to pass, 2 attempts</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Practice activity:</strong> Learners fill in a 3-column table (Everyday tool | What it predicts or decides | What data it likely learned from).</p>
+<h3 id="module-2-data-literacy-and-preparation">Module 2: Data Literacy and Preparation</h3>
+<p><strong>Duration:</strong> about 2 hrs</p>
+<blockquote>
+<p><strong>Kid-simple analogy:</strong> Data is the food a model eats. Bad food makes a sick model. Cleaning data is washing the vegetables before cooking.</p>
+</blockquote>
+<p><strong>Learning outcomes.</strong> By the end, learners can:</p>
+<ol>
+<li>Tell structured data from unstructured data, and features from labels.</li>
+<li>Spot common data problems: missing values, duplicates, outliers, wrong formats.</li>
+<li>Apply basic cleaning steps to a small dataset.</li>
+<li>Explain why we split data into training and test sets.</li>
+<li>Describe how biased or unrepresentative data creates unfair results.</li>
+</ol>
+<p><strong>Rise lesson outline</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Lesson</th>
+<th>Rise block type</th>
+<th>Content notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1 Warm-up recall</td>
+<td>Knowledge Check</td>
+<td>2 questions from Module 1 (spaced retrieval)</td>
+</tr>
+<tr>
+<td>2.2 Types of data</td>
+<td>Sorting activity</td>
+<td>Drag items (spreadsheet, photos, emails, sensor logs) into structured / unstructured</td>
+</tr>
+<tr>
+<td>2.3 Features and labels</td>
+<td>Labeled graphic</td>
+<td>Churn table: columns are features, "Left? Yes/No" is the label</td>
+</tr>
+<tr>
+<td>2.4 Dirty data detective</td>
+<td>Scenario + Hotspot/Image</td>
+<td>Learners click on the problems in a messy table</td>
+</tr>
+<tr>
+<td>2.5 Cleaning steps</td>
+<td>Process</td>
+<td>Steps: check, remove duplicates, handle missing values, fix formats, check outliers</td>
+</tr>
+<tr>
+<td>2.6 Train/test split</td>
+<td>Animated diagram + Text</td>
+<td>Analogy: study with practice questions (train), then take a surprise exam (test)</td>
+</tr>
+<tr>
+<td>2.7 Data and fairness</td>
+<td>Text + Reflection prompt</td>
+<td>Example: a hiring tool trained mostly on past hires from one group</td>
+</tr>
+<tr>
+<td>2.8 Module check</td>
+<td>Quiz (5 questions)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Practice activity:</strong> Learners download a 30-row practice spreadsheet (provided with the course) and fix 5 planted errors.</p>
+<h3 id="module-3-supervised-and-unsupervised-learning">Module 3: Supervised and Unsupervised Learning</h3>
+<p><strong>Duration:</strong> about 2 hrs</p>
+<blockquote>
+<p><strong>Kid-simple analogy:</strong> Supervised learning is learning with a teacher who gives the right answers (flashcards with answers on the back). Unsupervised learning is sorting a pile of toys into groups without anyone telling you the groups.</p>
+</blockquote>
+<p><strong>Learning outcomes.</strong> By the end, learners can:</p>
+<ol>
+<li>Distinguish supervised from unsupervised learning.</li>
+<li>Tell classification (pick a category) from regression (predict a number).</li>
+<li>Describe clustering and when it is useful.</li>
+<li>Match a business problem to the right learning type.</li>
+<li>Explain, at a high level, how simple models (for example decision trees) make predictions.</li>
+</ol>
+<p><strong>Rise lesson outline</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Lesson</th>
+<th>Rise block type</th>
+<th>Content notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1 Warm-up recall</td>
+<td>Knowledge Check</td>
+<td>2 questions from Module 2</td>
+</tr>
+<tr>
+<td>3.2 Learning with a teacher</td>
+<td>Text + Image</td>
+<td>Supervised learning = features + labels</td>
+</tr>
+<tr>
+<td>3.3 Classification vs. regression</td>
+<td>Tabs + Knowledge Check</td>
+<td>"Will they leave?" (classification) vs. "How much will they spend?" (regression)</td>
+</tr>
+<tr>
+<td>3.4 Learning without a teacher</td>
+<td>Image + Text</td>
+<td>Clustering example: grouping customers by behavior</td>
+</tr>
+<tr>
+<td>3.5 How a decision tree thinks</td>
+<td>Interactive diagram (Storyline embed optional)</td>
+<td>Click through a simple yes/no tree for churn</td>
+</tr>
+<tr>
+<td>3.6 Choose the right approach</td>
+<td>Scenario cards (5)</td>
+<td>Learner picks supervised, unsupervised, classification, or regression. Immediate feedback</td>
+</tr>
+<tr>
+<td>3.7 Module check</td>
+<td>Quiz (5 questions)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Practice activity:</strong> "Match the problem" card sort with 8 business problems.</p>
+<h3 id="module-4-model-training-and-evaluation">Module 4: Model Training and Evaluation</h3>
+<p><strong>Duration:</strong> about 2 hrs</p>
+<blockquote>
+<p><strong>Kid-simple analogy:</strong> Training a model is like practicing for a test. Evaluation is the real test. If you only memorize last year's answers, you will fail new questions. That is overfitting.</p>
+</blockquote>
+<p><strong>Learning outcomes.</strong> By the end, learners can:</p>
+<ol>
+<li>Describe the steps of a basic training workflow.</li>
+<li>Define overfitting and underfitting and recognize them from training vs. test scores.</li>
+<li>Read a confusion matrix.</li>
+<li>Calculate and explain accuracy, precision, and recall.</li>
+<li>Choose the most suitable metric for a business situation and justify the choice.</li>
+</ol>
+<p><strong>Rise lesson outline</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Lesson</th>
+<th>Rise block type</th>
+<th>Content notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.1 Warm-up recall</td>
+<td>Knowledge Check</td>
+<td>2 questions from Module 3</td>
+</tr>
+<tr>
+<td>4.2 The training workflow</td>
+<td>Process</td>
+<td>Collect, clean, split, train, test, improve</td>
+</tr>
+<tr>
+<td>4.3 Overfitting and underfitting</td>
+<td>Image (3 curve graphs) + Accordion</td>
+<td>Too simple / just right / too memorized</td>
+</tr>
+<tr>
+<td>4.4 The confusion matrix</td>
+<td>Labeled graphic</td>
+<td>2×2 grid with a spam example</td>
+</tr>
+<tr>
+<td>4.5 Accuracy, precision, recall</td>
+<td>Tabs</td>
+<td>Plain-language formulas, then a worked example</td>
+</tr>
+<tr>
+<td>4.6 When accuracy lies</td>
+<td>Scenario</td>
+<td>Fraud example: 1% of cases are fraud</td>
+</tr>
+<tr>
+<td>4.7 Pick the metric</td>
+<td>Scenario cards</td>
+<td>Medical screening, spam filter, loan approval</td>
+</tr>
+<tr>
+<td>4.8 Module check</td>
+<td>Quiz (5 questions)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Worked example (Rise Process block):</strong> A model checks 100 emails. 20 are spam. It catches 15 of them (true positives) and wrongly flags 5 good emails (false positives).</p>
+<ul>
+<li>Precision = 15 ÷ (15 + 5) = 75%. Of what it flagged, how much was really spam.</li>
+<li>Recall = 15 ÷ 20 = 75%. Of all real spam, how much it caught.</li>
+</ul>
+<h3 id="module-5-practical-aiml-applications">Module 5: Practical AI/ML Applications</h3>
+<p><strong>Duration:</strong> about 2.5 hrs, plus the capstone project</p>
+<blockquote>
+<p><strong>Kid-simple analogy:</strong> Knowing how to use a hammer does not mean every problem is a nail. This module is about choosing when to use the tool, and using it safely.</p>
+</blockquote>
+<p><strong>Learning outcomes.</strong> By the end, learners can:</p>
+<ol>
+<li>Evaluate whether a work problem is a good fit for ML (data, value, risk).</li>
+<li>Describe common business uses of ML across at least 3 functions.</li>
+<li>Identify risks: bias, privacy, errors, and over-trust.</li>
+<li>Outline the steps to take an ML idea from request to use.</li>
+<li>Complete a small end-to-end ML project and explain the results to a non-technical audience.</li>
+</ol>
+<p><strong>Rise lesson outline</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Lesson</th>
+<th>Rise block type</th>
+<th>Content notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.1 Warm-up recall</td>
+<td>Knowledge Check</td>
+<td>2 questions from Module 4</td>
+</tr>
+<tr>
+<td>5.2 ML across the business</td>
+<td>Accordion</td>
+<td>HR, marketing, finance, operations, customer service</td>
+</tr>
+<tr>
+<td>5.3 Is ML the right tool?</td>
+<td>Checklist graphic</td>
+<td>Is there data? Is there a repeating pattern? Is a wrong answer costly? Could a simple rule do it?</td>
+</tr>
+<tr>
+<td>5.4 Responsible AI</td>
+<td>Text + Scenario</td>
+<td>Bias, privacy, transparency, human oversight. Reference reading from published principles of major providers</td>
+</tr>
+<tr>
+<td>5.5 From idea to use</td>
+<td>Process</td>
+<td>Define the problem, check data, build, test, launch with people in the loop, monitor</td>
+</tr>
+<tr>
+<td>5.6 Capstone brief</td>
+<td>Text + downloads</td>
+<td>Project instructions, rubric, template</td>
+</tr>
+<tr>
+<td>5.7 Final exam</td>
+<td>Quiz (30 questions)</td>
+<td>See Assessment blueprint</td>
+</tr>
+<tr>
+<td>5.8 Reflect and next steps</td>
+<td>Reflection + links</td>
+<td>"What is one task at work where you could test ML?"</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="assessment-blueprint">Assessment blueprint</h2>
+<h3 id="assessment-components">Assessment components</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>When</th>
+<th>Format</th>
+<th>Weight</th>
+<th>Pass mark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Module quizzes (×5)</td>
+<td>End of each module</td>
+<td>5 questions each, auto-graded, 2 attempts</td>
+<td>20%</td>
+<td>70% average</td>
+</tr>
+<tr>
+<td>Final exam</td>
+<td>After Module 5</td>
+<td>30 questions, 40 minutes, 1 retake after 24 hrs</td>
+<td>40%</td>
+<td>70%</td>
+</tr>
+<tr>
+<td>Capstone project</td>
+<td>After Module 5</td>
+<td>Hands-on project and short report</td>
+<td>40%</td>
+<td>70% (rubric)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Certificate rule:</strong> 80% or higher overall, and at least 70% in each component.</p>
+<h3 id="final-exam-blueprint-30-questions">Final exam blueprint (30 questions)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Items</th>
+<th>Remember / Understand</th>
+<th>Apply</th>
+<th>Analyze / Evaluate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Fundamentals</td>
+<td>5</td>
+<td>4</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2. Data</td>
+<td>6</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3. Learning types</td>
+<td>7</td>
+<td>2</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4. Training &amp; evaluation</td>
+<td>7</td>
+<td>2</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>5. Applications</td>
+<td>5</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>30</strong></td>
+<td><strong>12 (40%)</strong></td>
+<td><strong>12 (40%)</strong></td>
+<td><strong>6 (20%)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Item rules:</strong> Mostly scenario-based multiple choice. 4 options. Wrong answers built from common mistakes. Question pools randomized. Immediate feedback explains why each answer is right or wrong.</p>
+<h3 id="alignment-check-outcome-to-assessment">Alignment check: outcome to assessment</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Course outcome</th>
+<th>Where it is assessed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explain how ML works</td>
+<td>Module 1 and 3 quizzes; final exam</td>
+</tr>
+<tr>
+<td>Prepare data</td>
+<td>Module 2 quiz and practice; project (Data preparation criterion)</td>
+</tr>
+<tr>
+<td>Train and judge a model</td>
+<td>Module 4 quiz; project (Model and Evaluation criteria)</td>
+</tr>
+<tr>
+<td>Decide where AI fits and manage risk</td>
+<td>Module 5 quiz; project (Communication and responsible AI criterion)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="evaluating-the-course-kirkpatrick">Evaluating the course (Kirkpatrick)</h3>
+<ul>
+<li><strong>Level 1, Reaction:</strong> 4-question end-of-course survey (clarity, relevance, pace, confidence).</li>
+<li><strong>Level 2, Learning:</strong> Pre-check vs. final exam comparison.</li>
+<li><strong>Level 3, Behavior:</strong> 30-day follow-up: "Did you use what you learned on a real task?" Optional manager check-in.</li>
+</ul>
+<h2 id="sample-quiz">Sample quiz</h2>
+<p>Ten questions from the Module and Final exam pool. Choose your answer and select <strong>Check answer</strong> to see feedback, the way learners would in Rise.</p>
+<div id="quiz"></div>
+
+<h2 id="hands-on-project-who-might-leave">Hands-on project: "Who might leave?"</h2>
+<p><strong>Scenario:</strong> You work for a subscription company. Your manager asks: <em>"Can we find customers who are likely to cancel, so the team can reach out first?"</em> You build a simple model, test it, and explain it to your manager.</p>
+<p><strong>Estimated time:</strong> 3 to 4 hours</p>
+<p><strong>Dataset:</strong> A small, public customer-churn dataset (for example, a telecom churn dataset from a public data site) with clear permission to use, or a ready-made file supplied with the course.</p>
+<h3 id="choose-your-track">Choose your track</h3>
+<p>Same outcomes, different tools.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Track</th>
+<th>For whom</th>
+<th>Tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Guided notebook</td>
+<td>Learners ready to try light code</td>
+<td>Pre-built notebook in a free online environment (for example Google Colab). Learners run cells and change a few settings</td>
+</tr>
+<tr>
+<td>B. No-code</td>
+<td>Learners who prefer no code</td>
+<td>A spreadsheet plus a no-code ML tool approved by the course owner</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tasks">Tasks</h3>
+<ol>
+<li><strong>Frame the problem (Modules 1 and 5).</strong> Write one sentence: what are we predicting, for whom, and why does it matter? Name the label and 3 to 5 features.</li>
+<li><strong>Prepare the data (Module 2).</strong> Find and fix at least 3 data problems (missing values, duplicates, wrong formats). Split the data into training and test sets. Record what you changed.</li>
+<li><strong>Train a model (Modules 3 and 4).</strong> Train one simple classification model (for example a decision tree). Say why this is supervised learning.</li>
+<li><strong>Evaluate (Module 4).</strong> Report the confusion matrix, accuracy, precision, and recall. Say which metric matters most for the business and why.</li>
+<li><strong>Check for risk (Module 5).</strong> Name 2 risks (for example bias, privacy, or wrong predictions hurting customers) and 1 safeguard for each.</li>
+<li><strong>Communicate.</strong> Write a 1-page summary to your manager in plain language: what you found, how well it works, what you recommend, and what to do next.</li>
+</ol>
+<h3 id="deliverables">Deliverables</h3>
+<ul>
+<li>Completed notebook or no-code results export</li>
+<li>1-page manager summary (template provided)</li>
+<li>Data cleaning log (table: problem found | action taken | reason)</li>
+</ul>
+<h3 id="scoring-rubric-100-points">Scoring rubric (100 points)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Exemplary</th>
+<th>Proficient</th>
+<th>Developing</th>
+<th>Beginning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Problem framing (15)</strong></td>
+<td>14–15: Clear business question; label and features justified; success defined</td>
+<td>11–13: Clear question; label and features named</td>
+<td>8–10: Question vague or features not explained</td>
+<td>0–7: Missing or unclear</td>
+</tr>
+<tr>
+<td><strong>Data preparation (20)</strong></td>
+<td>18–20: 3+ problems found and fixed with reasons; correct train/test split; log is complete</td>
+<td>14–17: 3 problems fixed; split correct; log mostly complete</td>
+<td>10–13: Fewer than 3 problems found, or reasons missing</td>
+<td>0–9: Little or no cleaning, or split incorrect</td>
+</tr>
+<tr>
+<td><strong>Model and training (20)</strong></td>
+<td>18–20: Appropriate model; explains supervised learning and why it fits</td>
+<td>14–17: Appropriate model; basic explanation</td>
+<td>10–13: Model runs but choice not explained</td>
+<td>0–9: Model does not run or is wrongly chosen</td>
+</tr>
+<tr>
+<td><strong>Evaluation (25)</strong></td>
+<td>23–25: All metrics correct; reads confusion matrix correctly; metric choice tied to business cost; checks for overfitting</td>
+<td>19–22: Metrics correct; reasonable metric choice</td>
+<td>13–18: Some metrics wrong, or metric choice not justified</td>
+<td>0–12: Metrics missing or misread</td>
+</tr>
+<tr>
+<td><strong>Communication and responsible AI (20)</strong></td>
+<td>18–20: Plain-language summary a manager can act on; 2 risks with safeguards; honest about limits</td>
+<td>14–17: Clear summary; risks named with at least one safeguard</td>
+<td>10–13: Summary uses jargon or risks are generic</td>
+<td>0–9: Summary missing or unclear</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Scoring bands:</strong> 90–100 Distinction · 80–89 Pass with merit · 70–79 Pass · below 70 Resubmit with feedback</p>
+<p><strong>Grading note:</strong> Learners can use the rubric as a checklist for self-assessment before submission. Instructors give a short, specific comment for each criterion.</p>
+<h2 id="rise-360-build-notes">Rise 360 build notes</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Setting / guidance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Navigation</td>
+<td>Sequential lessons within a module; modules unlock in order</td>
+</tr>
+<tr>
+<td>Chunking</td>
+<td>One idea per screen; about 5 to 8 minutes per lesson</td>
+</tr>
+<tr>
+<td>Quiz settings</td>
+<td>Randomize questions and answers; show feedback; module quiz 2 attempts, final exam 1 retake</td>
+</tr>
+<tr>
+<td>Accessibility</td>
+<td>Alt text on every image; color is never the only signal; captions on any video; readable fonts and contrast</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>Plain English at roughly a grade 8 level; define each new term once, then reuse it</td>
+</tr>
+<tr>
+<td>Tracking</td>
+<td>Export SCORM or xAPI to an LMS; completion = all lessons viewed and passing rules met</td>
+</tr>
+<tr>
+<td>Visuals</td>
+<td>Simple diagrams over stock photos; same colors for features, labels, and predictions across all modules</td>
+</tr>
+<tr>
+<td>Downloads</td>
+<td>Practice spreadsheet, project template, rubric PDF, cleaning log template</td>
+</tr>
+</tbody>
+</table></div>
+    </div>
+    <footer>Sample curriculum created for instructional design portfolio purposes. All course content is original sample material.</footer>
+  </main>
+</div>
+<script>
+
+const QUIZ = [
+ {lvl:"Understand", q:"Which statement best describes machine learning?", o:["A computer follows a long list of rules written by a person","A computer finds patterns in examples and uses them to make predictions","A computer thinks and feels like a human","A computer that stores a lot of data"], a:[1], fb:"B is correct. ML learns patterns from examples. A describes rule-based programs. C and D are common myths: storing data is not learning."},
+ {lvl:"Apply", q:"A company wants to predict next month's sales in dollars. What type of problem is this?", o:["Classification","Clustering","Regression","None of these"], a:[2], fb:"Regression predicts a number. Classification picks a category, such as \"will buy / will not buy\"."},
+ {lvl:"Understand", q:"Why do we keep a test set that the model never sees during training?", o:["To make training faster","To check how well the model works on new data","To increase the amount of training data","To remove errors from the data"], a:[1], fb:"The test set is the \"surprise exam.\" If the model has seen the answers, the score tells us nothing."},
+ {lvl:"Apply", q:"A customer table has 12% of \"Age\" values empty. What is the best first step?", o:["Train the model anyway and hope it works","Look at why the values are missing, then decide how to handle them (fill in, remove, or collect more)","Delete the Age column without checking","Replace every empty value with 0"], a:[1], fb:"Always investigate first. Filling with 0 can create fake patterns, such as a customer who is 0 years old."},
+ {lvl:"Apply", q:"A store has purchase data for 50,000 customers but no labels. They want to find natural groups of shoppers. Which approach fits?", o:["Supervised classification","Regression","Unsupervised clustering","Rule-based filtering"], a:[2], fb:"No labels and a goal of finding groups means clustering."},
+ {lvl:"Analyze", q:"A model scores 99% on training data but 70% on test data. What is the most likely problem?", o:["Underfitting","Overfitting","Too much test data","The model is perfect"], a:[1], fb:"A big gap between training and test scores means the model memorized instead of learned."},
+ {lvl:"Analyze", q:"Only 1% of transactions are fraud. A model labels every transaction \"not fraud\" and gets 99% accuracy. What does this show?", o:["The model is excellent","Accuracy can be misleading when one group is very rare","The data is too clean","Fraud detection cannot use ML"], a:[1], fb:"The model caught zero fraud. In rare-event problems, check recall and precision, not accuracy alone."},
+ {lvl:"Evaluate", q:"A hospital uses a model to screen for a serious disease. Missing a sick patient is much worse than a false alarm. Which metric should the team focus on?", o:["Precision","Recall","Number of rows in the data","Training time"], a:[1], fb:"Recall measures how many real cases are caught. When misses are costly, push recall up and accept more false alarms."},
+ {lvl:"Evaluate", q:"A hiring model is trained on 10 years of past hiring decisions, and most past hires came from one group. What is the biggest risk?", o:["The model will run slowly","The model may copy past bias and treat other groups unfairly","The model will have too many features","No risk, because the data is real"], a:[1], fb:"Models learn from the past, including its unfairness. Real data is not automatically fair data."},
+ {lvl:"Evaluate", multi:true, q:"Which tasks are good fits for machine learning? Select all that apply.", o:["Flagging spam emails based on thousands of past examples","Predicting which customers may cancel next month using past behavior","Calculating tax with a fixed rule set by law","Grouping support tickets by similar topics when no categories exist yet"], a:[0,1,3], fb:"ML fits problems with patterns in data and no clear fixed rule. For the tax task, a plain rule works better and is easier to explain."}
+];
+(function(){
+  const root = document.getElementById("quiz"); if(!root) return;
+  let score = 0, done = 0;
+  const status = document.createElement("p"); status.className = "qstatus"; status.setAttribute("aria-live","polite");
+  status.textContent = "0 of " + QUIZ.length + " answered";
+  QUIZ.forEach((item, i) => {
+    const f = document.createElement("fieldset"); f.className = "qcard";
+    const lg = document.createElement("legend");
+    lg.innerHTML = '<span class="qn">Question ' + (i+1) + '</span> <span class="qlvl">' + item.lvl + '</span>';
+    f.appendChild(lg);
+    const p = document.createElement("p"); p.className = "qtext"; p.textContent = item.q; f.appendChild(p);
+    const type = item.multi ? "checkbox" : "radio";
+    item.o.forEach((txt, j) => {
+      const l = document.createElement("label"); l.className = "qopt";
+      const inp = document.createElement("input"); inp.type = type; inp.name = "q" + i; inp.value = j;
+      const s = document.createElement("span"); s.textContent = txt;
+      l.append(inp, s); f.appendChild(l);
+    });
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "qbtn"; btn.textContent = "Check answer";
+    const out = document.createElement("div"); out.className = "qfb"; out.hidden = true; out.setAttribute("aria-live","polite");
+    btn.addEventListener("click", () => {
+      const picked = [...f.querySelectorAll("input:checked")].map(x => +x.value).sort();
+      if (!picked.length) { out.hidden = false; out.className = "qfb warn"; out.textContent = "Select an answer first."; return; }
+      const ok = JSON.stringify(picked) === JSON.stringify(item.a);
+      f.querySelectorAll(".qopt").forEach((l, j) => {
+        l.classList.toggle("right", item.a.includes(j));
+        l.classList.toggle("wrong", !item.a.includes(j) && picked.includes(j));
+        l.querySelector("input").disabled = true;
+      });
+      out.hidden = false; out.className = "qfb " + (ok ? "ok" : "no");
+      out.innerHTML = "<strong>" + (ok ? "Correct." : "Not quite.") + "</strong> " + item.fb;
+      btn.disabled = true; done++; if (ok) score++;
+      status.textContent = done === QUIZ.length ? "Score: " + score + " of " + QUIZ.length + " correct" : done + " of " + QUIZ.length + " answered";
+    });
+    f.append(btn, out); root.appendChild(f);
+  });
+  root.appendChild(status);
+})();
+
+(function(){
+  const links=[...document.querySelectorAll('.rail li>a')];
+  const heads=links.map(a=>document.querySelector(a.getAttribute('href')));
+  if(!('IntersectionObserver' in window)) return;
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.remove('on')); const i=heads.indexOf(e.target); if(i>-1) links[i].classList.add('on'); }});
+  },{rootMargin:'0px 0px -75% 0px'});
+  heads.forEach(h=>h&&io.observe(h));
+})();
+</script>
+</body>
+</html>
