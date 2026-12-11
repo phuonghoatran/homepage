@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 1 Interactive Prototype: AI and Machine Learning Fundamentals</title>
+<meta name="description" content="Interactive web prototype of Module 1 of an AI and Machine Learning Foundations certification curriculum, designed for Articulate Rise 360.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1F5F8; --surface:#FFFFFF; --ink:#14213D; --muted:#4F5D76; --line:#D3DBE5;
+  --accent:#0C6A5C; --accent-ink:#FFFFFF; --soft:#E3F1EE; --mark:#F2C14E;
+  --good:#17703F; --good-bg:#E4F4EA; --bad:#A8221B; --bad-bg:#FBE9E7;
+  --c1:#DCEBF7; --c2:#BFE0D8; --c3:#F6E3A6;
+  --head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0D1524; --surface:#142036; --ink:#E7ECF4; --muted:#A1AEC6; --line:#2A3957;
+    --accent:#5BCBB6; --accent-ink:#06211C; --soft:#16322F; --mark:#E9B949;
+    --good:#6FD39A; --good-bg:#12301F; --bad:#FF9C93; --bad-bg:#3A1A18;
+    --c1:#1D3552; --c2:#1B4A44; --c3:#4F4420;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:var(--accent)}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding:.7rem 1.25rem}
+.bar-in{max-width:70rem;margin:0 auto;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.bar h1{font:700 1.05rem/1.2 var(--head);margin:0;flex:1 1 16rem}
+.bar .back{font-size:.9rem}
+.prog{flex:1 1 12rem;max-width:18rem;display:flex;align-items:center;gap:.6rem;font-size:.85rem;color:var(--muted)}
+.prog-track{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;width:0;background:var(--accent);transition:width .3s}
+@media (prefers-reduced-motion:reduce){.prog-fill{transition:none}}
+
+.note{background:var(--soft);border-bottom:1px solid var(--line);padding:.6rem 1.25rem;font-size:.9rem}
+.note p{max-width:70rem;margin:0 auto}
+
+.wrap{max-width:70rem;margin:0 auto;display:grid;grid-template-columns:15.5rem minmax(0,1fr);gap:2.5rem;padding:2rem 1.25rem 4rem}
+.lessons{list-style:none;margin:0;padding:0;position:sticky;top:5.5rem;align-self:start}
+.lessons button{width:100%;text-align:left;background:none;border:0;border-left:3px solid var(--line);padding:.55rem .8rem;font-size:.95rem;color:var(--ink);cursor:pointer;display:flex;gap:.5rem;justify-content:space-between;align-items:center}
+.lessons button:hover{background:var(--soft)}
+.lessons button[aria-current="step"]{border-left-color:var(--accent);background:var(--soft);font-weight:600}
+.lessons .tick{color:var(--good);font-weight:700;visibility:hidden}
+.lessons .done .tick{visibility:visible}
+
+.stage{min-width:0;max-width:44rem}
+.lesson[hidden]{display:none}
+.stage h2{font:700 clamp(1.7rem,3.5vw,2.3rem)/1.15 var(--head);letter-spacing:-.01em;margin:0 0 1.25rem}
+.stage h3{font:700 1.25rem/1.3 var(--head);margin:2rem 0 .6rem}
+.stage p{margin:0 0 1rem}
+.stage ul{padding-left:1.3rem;margin:0 0 1.25rem}
+.stage li{margin:.25rem 0}
+.callout{background:var(--soft);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:.8rem 1rem;margin:1.25rem 0}
+.callout p{margin:0}
+.tag{display:inline-block;font-size:.8rem;border:1px solid var(--line);border-radius:99px;padding:.05rem .65rem;color:var(--muted);margin-left:.4rem;vertical-align:middle}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:.5rem 0 1rem}
+.pair div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem;font-size:.95rem}
+.pair b{display:block;font-size:.85rem;color:var(--muted);font-weight:600}
+
+.venn{display:block;margin:1rem auto 1.25rem;max-width:26rem;width:100%;height:auto}
+.venn text{font-family:var(--body);fill:var(--ink)}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin:0 0 .6rem}
+summary{cursor:pointer;padding:.7rem 1rem;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+details>div{padding:0 1rem .5rem}
+
+.tabs [role=tablist]{display:flex;gap:.25rem;border-bottom:2px solid var(--line)}
+.tabs [role=tab]{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:.6rem 1rem;font-weight:600;color:var(--muted);cursor:pointer;font-size:1rem}
+.tabs [role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs [role=tabpanel]{padding:1rem 0 .25rem}
+
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);margin:0 0 1.25rem}
+table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.45;min-width:30rem}
+th,td{text-align:left;vertical-align:top;padding:.6rem .8rem;border-bottom:1px solid var(--line)}
+thead th{background:var(--soft)}
+tbody tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+td input{width:100%;font:inherit;padding:.4rem .5rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr));gap:.9rem;margin:1rem 0}
+.fc{min-height:11rem;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:1rem;cursor:pointer;display:flex;flex-direction:column;gap:.5rem;font-size:.97rem;line-height:1.5}
+.fc b{font:700 1rem var(--head)}
+.fc .hint{margin-top:auto;font-size:.8rem;color:var(--muted)}
+.fc .back{display:none}
+.fc.flipped{background:var(--soft);border-color:var(--accent)}
+.fc.flipped .front{display:none}
+.fc.flipped .back{display:block}
+
+.q{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:1rem 1.15rem 1.1rem;margin:0 0 1.1rem}
+.q legend{padding:0 .4rem;font-size:.85rem;color:var(--muted)}
+.qt{font-weight:600;margin:.2rem 0 .7rem!important}
+.opt{display:flex;gap:.65rem;align-items:flex-start;padding:.5rem .7rem;border:1px solid var(--line);border-radius:8px;margin:0 0 .4rem;cursor:pointer}
+.opt:hover{background:var(--soft)}
+.opt input{margin-top:.38rem;accent-color:var(--accent)}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:.6rem 1.15rem;font:600 .97rem var(--body);cursor:pointer}
+.btn.alt{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{margin-top:.8rem;padding:.65rem .9rem;border-radius:8px;font-size:.96rem}
+.fb.ok{background:var(--good-bg);border-left:4px solid var(--good)}
+.fb.no{background:var(--bad-bg);border-left:4px solid var(--bad)}
+.fb.info{background:var(--soft);border-left:4px solid var(--accent)}
+.result{font:700 1.3rem var(--head);margin:1rem 0 .5rem}
+
+.choices{display:grid;gap:.6rem;margin:.75rem 0}
+.choice{text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.75rem 1rem;cursor:pointer;font-size:1rem}
+.choice:hover{background:var(--soft)}
+.choice[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+
+.nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--line)}
+
+@media (max-width:56rem){
+  .wrap{display:block;padding-top:1.25rem}
+  .lessons{position:static;display:flex;overflow-x:auto;gap:.4rem;margin-bottom:1.5rem;padding-bottom:.3rem}
+  .lessons li{flex:0 0 auto}
+  .lessons button{border:1px solid var(--line);border-radius:99px;padding:.35rem .8rem;font-size:.85rem;white-space:nowrap}
+  .lessons button[aria-current="step"]{border-color:var(--accent)}
+  .pair{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <h1>Module 1: AI and Machine Learning Fundamentals</h1>
+    <div class="prog"><div class="prog-track" role="progressbar" aria-label="Lessons visited" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="pbar"><div class="prog-fill" id="pfill"></div></div><span id="plabel">0 of 7</span></div>
+    <a class="back" href="index.html">Curriculum design</a>
+  </div>
+</header>
+<div class="note"><p><strong>Prototype note:</strong> This is an interactive web-page prototype of Module 1. It shows the learner experience and lesson design. The production version is designed for Articulate Rise 360. Answers are not saved.</p></div>
+
+<div class="wrap">
+  <ol class="lessons" id="lessons" aria-label="Lessons"></ol>
+  <main class="stage" id="stage">
+
+<!-- 1.1 -->
+<section class="lesson" data-title="1.1 Welcome and pre-check">
+  <h2>How does your email know what is spam?</h2>
+  <p>Every day, your email sorts hundreds of messages. Some go to your inbox. Some go to spam. Nobody sits there and reads each one.</p>
+  <p>So how does it know?</p>
+  <p>In this module, you will find out. You do not need to know any math or coding. You only need curiosity.</p>
+  <h3>What you will be able to do</h3>
+  <ul>
+    <li>Explain what AI, machine learning, and deep learning are, and how they fit together.</li>
+    <li>Tell the difference between a program that follows rules and one that learns from examples.</li>
+    <li>Name 5 everyday tools that use machine learning, and what each one learns from.</li>
+    <li>Explain what "training" means in plain words.</li>
+  </ul>
+  <p><strong>How long it takes:</strong> About 1.5 hours. You can stop and come back at any time. Each lesson takes 5 to 10 minutes.</p>
+  <h3>Quick pre-check <span class="tag">not graded</span></h3>
+  <p>Try these 3 questions. You will not lose any points. They just help your brain get ready.</p>
+  <div data-quiz="pre"></div>
+</section>
+
+<!-- 1.2 -->
+<section class="lesson" data-title="1.2 AI, ML, and deep learning">
+  <h2>Three words, one big picture</h2>
+  <p>People use the words AI, machine learning, and deep learning as if they mean the same thing. They do not. But they are related. Think of three circles, one inside the other.</p>
+  <svg class="venn" viewBox="0 0 400 300" role="img" aria-labelledby="vt vd">
+    <title id="vt">AI, machine learning, and deep learning</title>
+    <desc id="vd">Three nested circles. The largest is labeled Artificial Intelligence. Inside it is Machine Learning. Inside that is Deep Learning.</desc>
+    <circle cx="200" cy="150" r="140" fill="var(--c1)" stroke="var(--line)" stroke-width="2"/>
+    <circle cx="200" cy="185" r="95" fill="var(--c2)" stroke="var(--line)" stroke-width="2"/>
+    <circle cx="200" cy="215" r="50" fill="var(--c3)" stroke="var(--line)" stroke-width="2"/>
+    <text x="200" y="45" text-anchor="middle" font-size="16" font-weight="700">Artificial Intelligence</text>
+    <text x="200" y="125" text-anchor="middle" font-size="15" font-weight="700">Machine Learning</text>
+    <text x="200" y="212" text-anchor="middle" font-size="13" font-weight="700">Deep</text>
+    <text x="200" y="228" text-anchor="middle" font-size="13" font-weight="700">Learning</text>
+  </svg>
+  <h3>Open each one to learn more</h3>
+  <details><summary>Artificial Intelligence (AI)</summary><div><p>AI is any computer system that does something we usually think needs human smarts. For example: understanding speech, spotting a pattern, or making a choice. AI is the big umbrella. It covers many different ways of building these systems.</p></div></details>
+  <details><summary>Machine Learning (ML)</summary><div><p>Machine learning is one way to build AI. Instead of a person writing every rule, the computer looks at lots of examples and finds patterns on its own. Then it uses those patterns to make a guess about something new.</p></div></details>
+  <details><summary>Deep Learning</summary><div><p>Deep learning is a kind of machine learning. It uses a design called a neural network, which has many layers. It works well with messy things like photos, sound, and long text. It usually needs a lot of data and computing power.</p></div></details>
+  <div class="callout"><p><strong>Remember it this way:</strong> Every deep learning system is machine learning. Every machine learning system is AI. But not every AI system is machine learning.</p></div>
+  <h3>Check your understanding</h3>
+  <div data-quiz="kc12"></div>
+</section>
+
+<!-- 1.3 -->
+<section class="lesson" data-title="1.3 Rules vs. learning">
+  <h2>Two ways to teach a computer</h2>
+  <p>Imagine you want a computer to spot spam. There are two main ways to do it.</p>
+  <div class="tabs" id="tabs13">
+    <div role="tablist" aria-label="Two ways to spot spam">
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Way 1: Write the rules</button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Way 2: Learn from examples</button>
+    </div>
+    <div role="tabpanel" id="p1" aria-labelledby="t1">
+      <p>A person writes a list of rules, like these:</p>
+      <ul><li>If the subject says "free money", send it to spam.</li><li>If the email has more than 10 links, send it to spam.</li><li>If it comes from a known scammer, send it to spam.</li></ul>
+      <p>This is called a <strong>rule-based program</strong>. It does exactly what the rules say. Nothing more.</p>
+      <div class="pair"><div><b>Good</b>It is easy to understand. You can see why it made each choice.</div><div><b>Not so good</b>Spammers change their tricks. Then a person has to write new rules again and again. And it is hard to write a rule for everything.</div></div>
+    </div>
+    <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <p>Now imagine you show the computer 1,000 emails. Each one has a label: "spam" or "not spam". The computer looks for patterns. Maybe spam often has certain words, odd links, or strange sending times. It builds its own sense of what spam looks like.</p>
+      <p>This is <strong>machine learning</strong>. The computer learns the pattern from the examples.</p>
+      <div class="pair"><div><b>Good</b>It can spot patterns that are hard for a person to write as rules. It can improve when you give it new examples.</div><div><b>Not so good</b>It needs good examples. And it can be harder to explain why it made a choice.</div></div>
+    </div>
+  </div>
+  <h3>Quick comparison</h3>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Rule-based program</th><th>Machine learning</th></tr></thead>
+    <tbody>
+      <tr><td>Who makes the rules?</td><td>A person</td><td>The computer finds patterns</td></tr>
+      <tr><td>What does it need?</td><td>Clear rules</td><td>Lots of good examples</td></tr>
+      <tr><td>When things change</td><td>A person updates the rules</td><td>Learn again from new examples</td></tr>
+      <tr><td>Best for</td><td>Clear, fixed tasks</td><td>Tasks with patterns that are hard to write as rules</td></tr>
+    </tbody></table></div>
+  <h3>Check your understanding</h3>
+  <div data-quiz="kc13"></div>
+</section>
+
+<!-- 1.4 -->
+<section class="lesson" data-title="1.4 ML in daily life">
+  <h2>You use machine learning every day</h2>
+  <p>Machine learning is not only in labs. It is in the apps on your phone. Select each card to see what the tool is learning from.</p>
+  <div class="cards" id="cards"></div>
+  <p id="flipcount" aria-live="polite">You have flipped 0 of 6 cards.</p>
+  <div class="callout"><p><strong>Did you notice?</strong> Every card has the same pattern: <strong>lots of examples go in, and a pattern comes out.</strong> That pattern is what lets the tool make a smart guess about something new.</p></div>
+  <h3>Try it yourself</h3>
+  <p>Think of one app or tool you used this week and fill in the table. Your answers are not saved.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Everyday tool</th><th>What it predicts or decides</th><th>What data it probably learned from</th></tr></thead>
+    <tbody>
+      <tr><td>Example: Spam filter</td><td>Is this email spam?</td><td>Emails marked spam or not spam</td></tr>
+      <tr><td><label class="sr" for="y1">Your tool</label><input id="y1" placeholder="Your tool"></td><td><label class="sr" for="y2">What it predicts</label><input id="y2" placeholder="What it predicts"></td><td><label class="sr" for="y3">What it learned from</label><input id="y3" placeholder="What it learned from"></td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- 1.5 -->
+<section class="lesson" data-title="1.5 Limits and myths">
+  <h2>AI is helpful, but it is not magic</h2>
+  <p>Some people think AI can do anything. Others think it is dangerous and scary. The truth is in the middle. Let's look at four common myths.</p>
+  <details><summary>Myth 1: "AI understands things like a person does."</summary><div><p><strong>The truth:</strong> AI finds patterns in data. It does not have feelings, common sense, or real understanding. A model that writes a sentence does not "know" what the words mean the way you do.</p></div></details>
+  <details><summary>Myth 2: "AI is always right."</summary><div><p><strong>The truth:</strong> AI makes guesses based on patterns. Sometimes it is wrong, especially with things it has not seen before. A good guess is not the same as a fact.</p></div></details>
+  <details><summary>Myth 3: "Machine learning works by itself."</summary><div><p><strong>The truth:</strong> People choose the goal, collect and clean the data, and check the results. If the examples are poor or unfair, the model can learn poor or unfair patterns.</p></div></details>
+  <details><summary>Myth 4: "Every problem needs AI."</summary><div><p><strong>The truth:</strong> Sometimes a simple rule or a spreadsheet works better. It is cheaper, faster, and easier to explain. Use machine learning when there is a real pattern in data and no clear rule.</p></div></details>
+  <h3>Scenario: What would you do?</h3>
+  <p>Maya works in HR. Her manager says, <em>"Let's use AI to approve vacation requests."</em></p>
+  <p>The company policy is simple: an employee can take leave if they have enough days left and no one else on the team is off that week.</p>
+  <p><strong>What should Maya suggest?</strong></p>
+  <div class="choices" id="scn">
+    <button class="choice" aria-pressed="false" data-k="a">A. "Yes. Let's train a machine learning model on past vacation requests."</button>
+    <button class="choice" aria-pressed="false" data-k="b">B. "Let's start with a simple rule that checks days left and team calendar."</button>
+  </div>
+  <div id="scnfb" aria-live="polite"></div>
+</section>
+
+<!-- 1.6 -->
+<section class="lesson" data-title="1.6 Module check">
+  <h2>Module check</h2>
+  <p>You have reached the end of Module 1. Answer 5 questions to check what you learned. You need 80% to pass. You can try twice.</p>
+  <div data-quiz="final"></div>
+</section>
+
+<!-- Summary -->
+<section class="lesson" data-title="Summary">
+  <h2>Module 1 summary</h2>
+  <h3>Key takeaways</h3>
+  <ul>
+    <li><strong>AI</strong> is the big idea: computers doing tasks that seem to need human smarts.</li>
+    <li><strong>Machine learning</strong> is one way to build AI. It learns patterns from examples.</li>
+    <li><strong>Deep learning</strong> is a kind of machine learning that works well with photos, sound, and text.</li>
+    <li><strong>Rule-based programs</strong> follow fixed rules. <strong>Machine learning</strong> learns from examples.</li>
+    <li><strong>Training</strong> means showing a model many examples so it can find patterns.</li>
+    <li>AI is not magic. It can be wrong, and people stay in charge of the goal, the data, and the checking.</li>
+  </ul>
+  <h3>Coming up in Module 2</h3>
+  <p>You learned that machine learning learns from examples. But what do good examples look like? In Module 2, you will learn about data: what it is, how to clean it, and why it matters so much.</p>
+  <button class="btn" disabled>Continue to Module 2</button>
+  <p class="tag" style="margin:.75rem 0 0">Module 2 is not part of this prototype</p>
+</section>
+
+  </main>
+</div>
+
+<script>
+const BANK = {
+ pre:[
+  {q:"A spam filter gets better at catching spam over time. What is it most likely learning from?", o:["Examples of emails that people marked as spam or not spam","The weather","A dictionary","Nothing. It never changes"], a:[0], fb:"A is correct. Many spam filters learn from examples. You will see how in Lesson 1.3. If you did not know, that is fine. That is why you are here."},
+  {q:"True or false: Machine learning is one type of AI.", o:["True","False"], a:[0], fb:"True. AI is the big idea. Machine learning is one way to build AI. You will see the picture in Lesson 1.2."},
+  {q:"Which of these is NOT machine learning?", o:["A shopping site suggesting products you might like","A calculator adding 2 + 2","A phone unlocking when it sees your face","A map app guessing your arrival time"], a:[1], fb:"A calculator follows fixed math rules. It does not learn from examples. The other three all learn from data."}
+ ],
+ kc12:[{q:"Which circle is the BIGGEST?", o:["Deep learning","Machine learning","Artificial intelligence"], a:[2], fb:"AI is the biggest circle. The other two sit inside it."}],
+ kc13:[{q:"A bank program says: \"If a payment is over $5,000, send it for review.\" What type of program is this?", o:["Rule-based","Machine learning"], a:[0], fb:"A person wrote this rule. The program only follows it. It did not learn anything from examples."}],
+ final:[
+  {q:"Which statement best describes machine learning?", o:["A computer follows a long list of rules written by a person","A computer finds patterns in examples and uses them to make predictions","A computer thinks and feels like a human","A computer that stores a lot of data"], a:[1], fb:"B is correct. Machine learning finds patterns in examples. A describes a rule-based program. C and D are common myths. Storing data is not the same as learning from it."},
+  {q:"How are AI, machine learning, and deep learning related?", o:["They are three names for the same thing","Deep learning is inside machine learning, which is inside AI","AI is inside machine learning, which is inside deep learning","They have nothing to do with each other"], a:[1], fb:"B is correct. Picture three circles, one inside the other. AI is the biggest."},
+  {q:"Which is an example of a rule-based program?", o:["A music app that learns your taste over time","A photo app that learns to spot dogs","A form that says \"If age is under 18, show the parent consent page\"","A bank system that learns what fraud looks like"], a:[2], fb:"C is correct. A person wrote a clear rule and the form follows it. The other three learn from examples."},
+  {q:"What does \"training\" a machine learning model mean?", o:["Teaching people how to use the model","Showing the model many examples so it can find patterns","Typing every rule by hand","Turning the computer off and on"], a:[1], fb:"B is correct. Training means the model studies many examples and finds patterns. Then it can make a guess about something new."},
+  {q:"A video app recommends a show you might like. What is it most likely learning from?", o:["What you and similar viewers have watched","The time on your clock","The color of your screen","A list of rules that never changes"], a:[0], fb:"A is correct. Recommendation tools learn from viewing behavior across many people."}
+ ]
+};
+const CARDS = [
+ ["Show recommendations","A video or music app suggests what to watch or listen to next.","It learns from what you played, and from what other people with similar tastes played."],
+ ["Spam filter","Your email moves junk mail out of your inbox.","It learns from many emails that were marked as spam or not spam."],
+ ["Maps and arrival times","A map app says you will arrive in 25 minutes.","It learns from the speed and timing of many past trips on the same roads."],
+ ["Voice assistant","You say a sentence and your phone writes it out as text.","It learns from many recordings of people speaking, matched with the written words."],
+ ["Photo tagging","Your photo app finds all the pictures with dogs in them.","It learns from lots of photos that were labeled with what is in them."],
+ ["Fraud alerts","Your bank texts you about a payment that looks odd.","It learns from past payments that were marked as fraud or as normal."]
+];
+const LETTERS = "ABCD";
+let uid = 0;
+
+/* ---------- Quiz engine ---------- */
+function question(item, i, total, graded){
+  const f = document.createElement("fieldset"); f.className = "q";
+  const id = "q" + (++uid);
+  const lg = document.createElement("legend"); lg.textContent = total > 1 ? "Question " + (i+1) + " of " + total : "Knowledge check"; f.appendChild(lg);
+  const p = document.createElement("p"); p.className = "qt"; p.textContent = item.q; f.appendChild(p);
+  item.o.forEach((t, j) => {
+    const l = document.createElement("label"); l.className = "opt";
+    const r = document.createElement("input"); r.type = "radio"; r.name = id; r.value = j;
+    const s = document.createElement("span"); s.textContent = (item.o.length > 2 ? LETTERS[j] + ". " : "") + t;
+    l.append(r, s); f.appendChild(l);
+  });
+  const fb = document.createElement("div"); fb.hidden = true; fb.setAttribute("aria-live","polite"); f.appendChild(fb);
+  f.reveal = function(){
+    const picked = [...f.querySelectorAll("input")].findIndex(x => x.checked);
+    const ok = picked >= 0 && item.a.includes(picked);
+    f.querySelectorAll(".opt").forEach((l, j) => {
+      l.classList.toggle("right", item.a.includes(j));
+      l.classList.toggle("wrong", j === picked && !item.a.includes(j));
+      l.querySelector("input").disabled = true;
+    });
+    fb.hidden = false; fb.className = "fb " + (ok ? "ok" : "no");
+    fb.innerHTML = "<strong>" + (ok ? "Correct." : (picked < 0 ? "No answer selected." : "Not quite.")) + "</strong> ";
+    fb.append(document.createTextNode(item.fb));
+    return ok;
+  };
+  f.answered = () => [...f.querySelectorAll("input")].some(x => x.checked);
+  return f;
+}
+function inlineQuiz(root, items){
+  items.forEach((it, i) => {
+    const f = question(it, i, items.length);
+    const b = document.createElement("button"); b.className = "btn"; b.type = "button"; b.textContent = "Check answer";
+    b.addEventListener("click", () => {
+      if (!f.answered()) { alert_inline(f, "Select an answer first."); return; }
+      f.reveal(); b.disabled = true;
+    });
+    f.insertBefore(b, f.lastChild);
+    root.appendChild(f);
+  });
+}
+function alert_inline(f, msg){
+  const fb = f.lastChild; fb.hidden = false; fb.className = "fb info"; fb.textContent = msg;
+}
+function gradedQuiz(root, items, pass, maxAttempts){
+  let attempt = 0;
+  function build(){
+    root.innerHTML = ""; attempt++;
+    const info = document.createElement("p"); info.className = "tag"; info.style.marginLeft = "0";
+    info.textContent = "Attempt " + attempt + " of " + maxAttempts + " · Pass mark " + Math.round(pass*100) + "%";
+    root.appendChild(info);
+    const qs = items.map((it, i) => { const f = question(it, i, items.length); root.appendChild(f); return f; });
+    const sub = document.createElement("button"); sub.className = "btn"; sub.type = "button"; sub.textContent = "Submit quiz";
+    const res = document.createElement("div"); res.setAttribute("aria-live","polite");
+    sub.addEventListener("click", () => {
+      if (!qs.every(q => q.answered())) { res.innerHTML = '<div class="fb info">Answer all 5 questions before you submit.</div>'; return; }
+      const score = qs.map(q => q.reveal()).filter(Boolean).length;
+      const pct = score / items.length; sub.disabled = true;
+      const passed = pct >= pass;
+      let h = '<p class="result">' + score + ' of ' + items.length + ' correct (' + Math.round(pct*100) + '%)</p>';
+      h += passed ? '<div class="fb ok"><strong>You passed.</strong> Great work. Continue to the summary.</div>'
+                  : '<div class="fb no"><strong>Not yet.</strong> ' + (attempt < maxAttempts ? 'Review the feedback above, then try again. You have 1 attempt left.' : 'You have used both attempts. Review Lessons 1.2 to 1.5, then ask your course owner to reset the quiz.') + '</div>';
+      res.innerHTML = h;
+      if (passed) window.dispatchEvent(new CustomEvent("quizpassed"));
+      if (!passed && attempt < maxAttempts) {
+        const r = document.createElement("button"); r.className = "btn alt"; r.type = "button"; r.style.marginTop = ".75rem"; r.textContent = "Try again";
+        r.addEventListener("click", build); res.appendChild(r);
+      }
+    });
+    root.append(sub, res);
+  }
+  build();
+}
+document.querySelectorAll("[data-quiz]").forEach(el => {
+  const k = el.dataset.quiz;
+  if (k === "final") gradedQuiz(el, BANK.final, 0.8, 2); else inlineQuiz(el, BANK[k]);
+});
+
+/* ---------- Tabs ---------- */
+(function(){
+  const tabs = [...document.querySelectorAll("#tabs13 [role=tab]")];
+  function sel(t){
+    tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+    t.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => sel(t));
+    t.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") sel(tabs[(i+1) % tabs.length]);
+      if (e.key === "ArrowLeft") sel(tabs[(i-1+tabs.length) % tabs.length]);
+    });
+  });
+})();
+
+/* ---------- Flashcards ---------- */
+(function(){
+  const box = document.getElementById("cards"), cnt = document.getElementById("flipcount"); const seen = new Set();
+  CARDS.forEach((c, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "fc";
+    b.innerHTML = '<span class="front"><b></b><br><span class="d"></span></span><span class="back"><b>What it learns from</b><br><span class="e"></span></span><span class="hint">Select to flip</span>';
+    b.querySelector(".front b").textContent = c[0]; b.querySelector(".d").textContent = c[1]; b.querySelector(".e").textContent = c[2];
+    b.addEventListener("click", () => {
+      const on = b.classList.toggle("flipped"); b.setAttribute("aria-pressed", on);
+      if (on) { seen.add(i); cnt.textContent = "You have flipped " + seen.size + " of 6 cards."; }
+    });
+    b.setAttribute("aria-pressed","false"); box.appendChild(b);
+  });
+})();
+
+/* ---------- Scenario ---------- */
+(function(){
+  const fb = document.getElementById("scnfb"), btns = [...document.querySelectorAll("#scn .choice")];
+  const msg = {
+    a:['no','<strong>Not the best choice.</strong> The policy is already clear. A rule can do the job and is easier to explain. A model could also copy old habits that were not fair.'],
+    b:['ok','<strong>Good thinking.</strong> When the rule is clear and fixed, a simple rule-based program is cheaper, faster, and easy to explain. Save machine learning for problems where the pattern is hard to write down.']
+  };
+  btns.forEach(b => b.addEventListener("click", () => {
+    btns.forEach(x => x.setAttribute("aria-pressed", x === b));
+    const m = msg[b.dataset.k]; fb.innerHTML = '<div class="fb ' + m[0] + '">' + m[1] + '</div>';
+  }));
+})();
+
+/* ---------- Lesson player ---------- */
+(function(){
+  const secs = [...document.querySelectorAll(".lesson")], list = document.getElementById("lessons");
+  const seen = new Set(), btns = []; let cur = -1;
+  secs.forEach((s, i) => {
+    const li = document.createElement("li"), b = document.createElement("button"); b.type = "button";
+    b.innerHTML = '<span></span><span class="tick" aria-hidden="true">\u2713</span>'; b.firstChild.textContent = s.dataset.title;
+    b.addEventListener("click", () => go(i)); li.appendChild(b); list.appendChild(li); btns.push(b);
+    const nav = document.createElement("div"); nav.className = "nav";
+    const p = document.createElement("button"); p.type = "button"; p.className = "btn alt"; p.textContent = "Previous"; p.disabled = i === 0; p.addEventListener("click", () => go(i-1));
+    const n = document.createElement("button"); n.type = "button"; n.className = "btn"; n.textContent = i === secs.length-1 ? "Back to start" : "Continue"; n.addEventListener("click", () => go(i === secs.length-1 ? 0 : i+1));
+    nav.append(p, n); s.appendChild(nav);
+  });
+  function go(i){
+    if (i < 0 || i >= secs.length) return;
+    cur = i; seen.add(i);
+    secs.forEach((s, k) => s.hidden = k !== i);
+    btns.forEach((b, k) => { if (k === i) b.setAttribute("aria-current","step"); else b.removeAttribute("aria-current"); b.parentNode.classList.toggle("done", seen.has(k) && k !== i); b.classList.toggle("done", seen.has(k) && k !== i); });
+    const pct = Math.round(seen.size / secs.length * 100);
+    document.getElementById("pfill").style.width = pct + "%";
+    document.getElementById("plabel").textContent = seen.size + " of " + secs.length;
+    document.getElementById("pbar").setAttribute("aria-valuenow", seen.size);
+    history.replaceState(null, "", "#lesson-" + (i+1));
+    window.scrollTo(0, 0);
+    const h = secs[i].querySelector("h2"); h.tabIndex = -1; h.focus({preventScroll:true});
+  }
+  const m = /^#lesson-(\d+)$/.exec(location.hash); go(m ? Math.min(+m[1]-1, secs.length-1) : 0);
+})();
+</script>
+</body>
+</html>
